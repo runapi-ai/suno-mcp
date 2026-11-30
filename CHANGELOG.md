@@ -1,5 +1,15 @@
 # Changelog
 
+## [v0.5.0](https://github.com/runapi-ai/suno-mcp/releases/tag/v0.5.0) - 2026-11-30
+
+### Changed
+- Use the shared Zod 4 schema builder from MCP core and remove the unused direct Zod dependency from this model server manifest. MCP core requires Zod 4.6.6 or newer. Zod 3.x has no patch for GHSA-mrhx-c7xc-m3w5.
+- Make the Suno add-samples start_seconds argument optional and default it to 0 seconds in the Suno MCP server.
+- Synchronize the generated Suno MCP contract ordering with the exported contract.
+- Synchronize the generated Suno MCP contract ordering with the exported contract.
+- Regenerate the Suno MCP server contract and metadata for the V6 model family (`suno-v6`, `suno-v6-mini`, `suno-v6-wild`), enabling `suno-v6` across all supported Suno actions.
+
+
 ## [v0.4.2](https://github.com/runapi-ai/suno-mcp/releases/tag/v0.4.2) - 2026-10-22
 
 ### Fixed

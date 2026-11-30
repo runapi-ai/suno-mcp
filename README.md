@@ -13,7 +13,7 @@
   <a href="https://github.com/runapi-ai/suno-mcp"><img src="https://img.shields.io/badge/GitHub-runapi--ai%2Fsuno--mcp-24292f?style=flat-square" alt="GitHub repository"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square" alt="Apache-2.0 license"></a>
   <img src="https://img.shields.io/badge/Type-MCP_Server-blue?style=flat-square" alt="MCP Server">
-  <img src="https://img.shields.io/badge/Models-9-16a34a?style=flat-square" alt="9 models">
+  <img src="https://img.shields.io/badge/Models-3-16a34a?style=flat-square" alt="3 models">
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 ## Why This Package?
 
 `@runapi.ai/suno-mcp` is a focused Model Context Protocol server for the **Suno** model line on RunAPI.
-It gives MCP-compatible assistants direct access to 18 endpoints and 9 model variants without loading the full RunAPI catalog.
+It gives MCP-compatible assistants direct access to 18 endpoints and 3 model variants without loading the full RunAPI catalog.
 
 Use this per-model server when an agent should stay scoped to Suno. Use [`@runapi.ai/mcp`](https://github.com/runapi-ai/mcp) when one assistant should discover every RunAPI model line.
 
@@ -99,26 +99,26 @@ Ready-made examples are in [`examples/`](examples/) for Claude, Cursor, Windsurf
 
 ## Models
 
-Suno covers 9 model variants across 18 endpoints. Each tool accepts the models listed for it:
+Suno covers 3 model variants across 18 endpoints. Each tool accepts the models listed for it:
 
 | Tool | Models |
 |---|---|
 | `convert_audio` | _no model parameter_ |
 | `blend_lyrics` | _no model parameter_ |
-| `cover_audio` | `suno-v4`, `suno-v4.5`, `suno-v4.5-all`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5`, `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
-| `create_mashup` | `suno-v4`, `suno-v4.5`, `suno-v4.5-all`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5`, `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
-| `extend_music` | `suno-v4`, `suno-v4.5`, `suno-v4.5-all`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5`, `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
+| `cover_audio` | `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
+| `create_mashup` | `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
+| `extend_music` | `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
 | `generate_lyrics` | _no model parameter_ |
-| `inspire_music` | `suno-v4`, `suno-v4.5`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5` |
-| `add_samples` | `suno-v4`, `suno-v4.5`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5` |
+| `inspire_music` | `suno-v6` |
+| `add_samples` | `suno-v6` |
 | `visualize_music` | _no model parameter_ |
 | `generate_persona` | _no model parameter_ |
-| `remaster_audio` | `suno-v4`, `suno-v4.5`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5` |
+| `remaster_audio` | `suno-v6` |
 | `separate_audio_stems` | _no model parameter_ |
-| `stitch_audio` | `suno-v4`, `suno-v4.5`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5` |
+| `stitch_audio` | `suno-v6` |
 | `boost_style` | _no model parameter_ |
-| `text_to_music` | `suno-v4`, `suno-v4.5`, `suno-v4.5-all`, `suno-v4.5-plus`, `suno-v5`, `suno-v5.5`, `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
-| `text_to_sound` | `suno-v5`, `suno-v5.5` |
+| `text_to_music` | `suno-v6`, `suno-v6-mini`, `suno-v6-wild` |
+| `text_to_sound` | `suno-v6` |
 | `get_timestamped_lyrics` | _no model parameter_ |
 | `generate_voice` | _no model parameter_ |
 

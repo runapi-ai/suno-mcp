@@ -1,4 +1,4 @@
-import { z } from "zod/v4";
+import { z } from "@runapi.ai/mcp-core";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   createModelServer,
@@ -21,7 +21,7 @@ import {
 import { readContract } from "./data.js";
 import { META } from "./meta.js";
 
-const historicalTaskRoutes: Record<string, string | null> = {"stitch_audio":null,"remaster_audio":null,"add_samples":"/api/v1/music_from_sample","inspire_music":null,"blend_lyrics":null,"convert_audio":"/api/v1/audio_exports","cover_audio":null,"create_mashup":null,"extend_music":null,"generate_lyrics":null,"generate_voice":null,"separate_audio_stems":null,"text_to_music":null,"text_to_sound":null,"visualize_music":"/api/v1/music_visualizations"};
+const historicalTaskRoutes: Record<string, string | null> = {"stitch_audio":null,"remaster_audio":null,"add_samples":"/api/v1/music_from_sample","inspire_music":null,"text_to_sound":null,"blend_lyrics":null,"convert_audio":"/api/v1/audio_exports","cover_audio":null,"create_mashup":null,"extend_music":null,"generate_lyrics":null,"generate_voice":null,"separate_audio_stems":null,"text_to_music":null,"visualize_music":"/api/v1/music_visualizations"};
 
 type RuntimeContractAction = ContractAction & {
   task_type?: "synchronous" | "asynchronous";

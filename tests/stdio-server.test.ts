@@ -63,7 +63,7 @@ describe("suno stdio MCP server", () => {
     // instead of the model line's derived route.
     const routedActions: Record<string, {route: string; arguments: Record<string, unknown>; polls: boolean}> = {
       "convert_audio": {route: "/api/v1/audio_exports", arguments: {"source_audio_id":"runapi route sample","wait":false}, polls: true},
-      "add_samples": {route: "/api/v1/music_from_sample", arguments: {"audio_url":"runapi route sample","start_seconds":1,"end_seconds":2,"wait":false}, polls: true},
+      "add_samples": {route: "/api/v1/music_from_sample", arguments: {"audio_url":"runapi route sample","end_seconds":1,"wait":false}, polls: true},
       "visualize_music": {route: "/api/v1/music_visualizations", arguments: {"source_audio_id":"runapi route sample","wait":false}, polls: true},
       "generate_persona": {route: "/api/v1/personas", arguments: {"source_task_id":"runapi route sample","source_audio_id":"runapi route sample","name":"runapi route sample","description":"runapi route sample"}, polls: false},
       "boost_style": {route: "/api/v1/style_expansions", arguments: {"description":"runapi route sample"}, polls: false},
@@ -94,7 +94,7 @@ describe("suno stdio MCP server", () => {
       expect(tool?.inputSchema.properties, `${endpoint} is synchronous and must not expose polling controls`).not.toHaveProperty("wait");
     }
 
-    const historicalRoutes: Record<string, string | null> = {"stitch_audio":null,"remaster_audio":null,"add_samples":"/api/v1/music_from_sample","inspire_music":null,"blend_lyrics":null,"convert_audio":"/api/v1/audio_exports","cover_audio":null,"create_mashup":null,"extend_music":null,"generate_lyrics":null,"generate_voice":null,"separate_audio_stems":null,"text_to_music":null,"text_to_sound":null,"visualize_music":"/api/v1/music_visualizations"};
+    const historicalRoutes: Record<string, string | null> = {"stitch_audio":null,"remaster_audio":null,"add_samples":"/api/v1/music_from_sample","inspire_music":null,"text_to_sound":null,"blend_lyrics":null,"convert_audio":"/api/v1/audio_exports","cover_audio":null,"create_mashup":null,"extend_music":null,"generate_lyrics":null,"generate_voice":null,"separate_audio_stems":null,"text_to_music":null,"visualize_music":"/api/v1/music_visualizations"};
     const historicalTaskId = "550e8400-e29b-41d4-a716-446655440000";
     const getTaskTool = tools.tools.find((tool) => tool.name === "get_task");
     if (getTaskTool) {
@@ -133,7 +133,7 @@ describe("suno stdio MCP server", () => {
 
     // A model offered on several endpoints must report every endpoint's price
     // without naming one, not silently price only the first endpoint found.
-    const multiEndpointModels: Record<string, string[]> = {"suno-v4":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music"],"suno-v4.5":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music"],"suno-v4.5-all":["cover_audio","create_mashup","extend_music","text_to_music"],"suno-v4.5-plus":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music"],"suno-v5":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music","text_to_sound"],"suno-v5.5":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music","text_to_sound"],"suno-v6":["cover_audio","create_mashup","extend_music","text_to_music"],"suno-v6-mini":["cover_audio","create_mashup","extend_music","text_to_music"],"suno-v6-wild":["cover_audio","create_mashup","extend_music","text_to_music"]};
+    const multiEndpointModels: Record<string, string[]> = {"suno-v6":["cover_audio","create_mashup","extend_music","inspire_music","add_samples","remaster_audio","stitch_audio","text_to_music","text_to_sound"],"suno-v6-mini":["cover_audio","create_mashup","extend_music","text_to_music"],"suno-v6-wild":["cover_audio","create_mashup","extend_music","text_to_music"]};
     for (const [model, actions] of Object.entries(multiEndpointModels)) {
       const spread = await client.callTool({ name: "check_pricing", arguments: { model } });
       const spreadContent = spread.content?.[0];
